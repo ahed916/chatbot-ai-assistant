@@ -38,31 +38,10 @@ export function ChatWindow({
       </header>
 
       {/* Content */}
-      {conversation && conversation.messages.length > 0 ? (
-        <MessageList
-          messages={conversation.messages}
-          isTyping={
-            isTyping && (
-              <div className="flex items-center gap-2 p-4 text-sidebar-muted text-sm">
-                <div className="flex gap-1">
-                  <span
-                    className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                    style={{ animationDelay: "0ms" }}
-                  ></span>
-                  <span
-                    className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                    style={{ animationDelay: "150ms" }}
-                  ></span>
-                  <span
-                    className="w-2 h-2 bg-primary rounded-full animate-bounce"
-                    style={{ animationDelay: "300ms" }}
-                  ></span>
-                </div>
-                <span>AI is thinking...</span>
-              </div>
-            )
-          }
-        />
+      {conversation && conversation.messages.length === 0 && !isTyping ? (
+        <EmptyState onSuggestion={onSend} />
+      ) : conversation ? (
+        <MessageList messages={conversation.messages} isTyping={isTyping} />
       ) : (
         <EmptyState onSuggestion={onSend} />
       )}

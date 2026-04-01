@@ -69,6 +69,11 @@ export function AppSidebar({
         <div className="px-3 mb-2">
           <button
             onClick={onNewChat}
+            disabled={
+              // disable when active conversation is already empty
+              conversations.find((c) => c.id === activeId)?.messages.length ===
+                0 && activeId !== null
+            }
             className="w-full flex items-center gap-2 px-3 py-2.5 rounded-lg border border-sidebar-hover text-sidebar-fg text-sm font-medium hover:bg-sidebar-hover transition-colors"
           >
             <Plus className="h-4 w-4" />
